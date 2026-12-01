@@ -28,3 +28,9 @@ h2{font-size:21px;margin:36px 0 14px;letter-spacing:-.01em}
 .final p{margin:0 0 4px;opacity:.88}.final a{color:#fff;font-weight:700}
 footer{background:#f5f7f9;padding:24px 0;font-size:12px;color:var(--m);line-height:1.8;margin-top:40px}
 @media(max-width:560px){h1{font-size:25px}.facts{grid-template-columns:1fr 1fr 1fr;gap:6px}.facts div{padding:10px 8px}.facts b{font-size:14px}.facts span{font-size:11.5px}.st{grid-template-columns:36px 1fr;padding:15px}.st .n{width:36px;height:36px;font-size:16px}}
+/* 차주 베타: 가입 먼저·큰 버튼·앱 설치 접기(2026-12-02 시안 차주가입_쉽게_v02) */
+.btn.big{font-size:18px;padding:17px 16px;font-weight:800}
+.hint{font-size:14px;color:var(--s);margin:8px 2px 0;line-height:1.6}
+.appfold{margin-top:22px;border-top:1px dashed #d5dbe3;padding-top:14px}
+.appfold summary{font-size:16px;font-weight:700;color:var(--b);cursor:pointer;list-style:none;padding:6px 0}
+.appfold summary::-webkit-details-marker{display:none}
