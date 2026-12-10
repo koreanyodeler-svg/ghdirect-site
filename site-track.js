@@ -2,6 +2,7 @@
  * - 방문: 꼬리표(?src=)별로 브라우저마다 하루 한 번 '/site…' 화면으로 센다(개인정보 없이 숫자만, 기존 유입 통계 표).
  * - 버튼: data-click="driver|shipper" 를 누르면 '/site/click/…' 로 하루 한 번.
  * - 랜딩: 꼬리표의 대상(관리자 '유입 링크'에서 정함)이 차주면 <html class="drv"> — 차주 카드 먼저·강조.
+ *   화주면 <html class="shp"> — 화주 제목·화주 카드 강조, 차주 카드는 그대로(12/10 사장님 "만들어").
  * 서버 주소·공개 키는 게시할 때 채운다(저장소에는 자리표시만). 비어 있으면 아무것도 안 한다. */
 (function () {
   var SB = 'https://yzlocrwxnsskmxipnlss.supabase.co';
@@ -53,6 +54,7 @@
     var ck = 'ghaud|' + s;
     var apply = function (aud) {
       if (aud === 'driver') document.documentElement.classList.add('drv');
+      if (aud === 'shipper') document.documentElement.classList.add('shp');
     };
     try {
       apply(sessionStorage.getItem(ck));
