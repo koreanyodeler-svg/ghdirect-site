@@ -239,8 +239,8 @@ html.shp .who2{margin-top:30px}
   <div class="who2">
    <div class="wcard s"><span class="rib v-shp">📦 화물 보내실 분은 여기로</span><div class="wtop"><span class="wic">📦</span><span><b>화주님</b><small>화물을 보내는 분</small></span></div>
     <ul><li>운임은 내가 정해요</li><li class="v-shp"><b>화주 수수료 없어요</b></li><li class="v-shp">중간 수수료 없이 차주와 직접</li><li class="v-shp">중간 수수료가 빠진 만큼, 화주는 덜 내고 차주는 더 받아요</li><li>지금: 참고 운임 조회 · 시험 오더</li><li>출시 전 베타 테스터 모집 중</li></ul>
-    <a class="wgo" href="https://play.google.com/store/apps/details?id=kr.ghdirect.shipper" data-click="shipper" data-ios-hide="1">▶ 화주 앱 설치하기 <small>Play 스토어</small></a><a class="wgo2" href="https://app.ghdirect.co.kr/join/shipper" data-click="shipper_web">💻 웹에서 바로 시작하기 <small>설치 없이</small></a></div>
-   <a class="wcard d" href="https://play.google.com/store/apps/details?id=kr.ghdirect.driver" data-click="driver" data-ios-href="/beta/driver/" data-ios-label="차주로 시작하기 →"><span class="rib v-drv">🚚 차주님은 여기로</span><div class="wtop"><span class="wic">🚚</span><span><b>차주님</b><small>화물차를 운전하는 분</small></span></div>
+    <a class="wgo" href="https://play.google.com/store/apps/details?id=kr.ghdirect.shipper" data-click="shipper" data-ios-store="https://apps.apple.com/kr/app/id6839107042">▶ 화주 앱 설치하기 <small>Play 스토어</small></a><a class="wgo2" href="https://app.ghdirect.co.kr/join/shipper" data-click="shipper_web">💻 웹에서 바로 시작하기 <small>설치 없이</small></a></div>
+   <a class="wcard d" href="https://play.google.com/store/apps/details?id=kr.ghdirect.driver" data-click="driver" data-ios-store="https://apps.apple.com/kr/app/id6839108022"><span class="rib v-drv">🚚 차주님은 여기로</span><div class="wtop"><span class="wic">🚚</span><span><b>차주님</b><small>화물차를 운전하는 분</small></span></div>
     <ul><li class="v-drv">운임이 맞지 않으면 <b>금액 제안</b></li><li class="v-drv">선착불은 현장에서 바로 · 베타 수수료 1%</li><li class="v-all">운임과 수수료가 처음부터 보여요</li><li class="v-all">지금 앱 설치 · 가입·서류는 앱에서</li><li>베타 오더: 수도권 차고지 선착순 50명</li></ul>
     <span class="wgo">▶ 차주 앱 설치하기 <small>Play 스토어</small></span></a>
   </div>
@@ -391,6 +391,6 @@ html.shp .who2{margin-top:30px}
 (function(){try{var s=(new URLSearchParams(location.search).get('src')||'').toLowerCase();if(!/^[a-z0-9_]{1,40}$/.test(s))s='site';
 document.querySelectorAll('a[href^="https://app.ghdirect.co.kr"],a[href^="/beta/"]').forEach(function(a){var u=new URL(a.href,location.href);if(!u.searchParams.get('src')){u.searchParams.set('src',s);a.href=u.toString();}});}catch(e){}})();
 </script>
-<script>/* 아이폰은 앱 공개 전까지 웹 시작 페이지로 */if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.querySelectorAll("[data-ios-hide]").forEach(function(a){a.style.display="none";});document.querySelectorAll("a[data-ios-href]").forEach(function(a){a.href=a.getAttribute("data-ios-href");var g=a.querySelector(".wgo");if(g)g.textContent=a.getAttribute("data-ios-label");});}</script>
+<script>/* 아이폰 = 앱스토어(12/10 두 앱 출시) */if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.querySelectorAll("a[data-ios-store]").forEach(function(a){a.href=a.getAttribute("data-ios-store");var g=a.classList.contains("wgo")?a:a.querySelector(".wgo");if(g)g.innerHTML=g.innerHTML.replace("Play 스토어","App Store");});}</script>
 <script src="/site-track.js" data-page="/site"></script>
 </body></html>

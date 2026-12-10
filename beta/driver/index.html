@@ -8,8 +8,8 @@
 <meta property="og:image" content="https://ghdirect.co.kr/og.png">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/beta/beta.css">
-<style>.and-only{display:none}.is-android .and-only{display:block}.is-android span.and-only{display:inline}.is-android .other-only{display:none}</style>
-<script>if(/android/i.test(navigator.userAgent))document.documentElement.className+=" is-android";</script></head><body>
+<style>.and-only{display:none}.is-app .and-only{display:block}.is-app span.and-only{display:inline}.is-app .other-only{display:none}</style>
+<script>if(/android/i.test(navigator.userAgent))document.documentElement.className+=" is-app is-android";else if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.documentElement.className+=" is-app is-ios";</script></head><body>
 <header><div class="wrap"><a class="logo" href="/"><img src="/gh-direct-mark.png" alt=""><img class="wm" src="/gh-direct-wordmark.png" alt="GH 다이렉트"></a><a class="home" href="/">서비스 소개</a></div></header>
 <div class="hero"><div class="wrap">
  <span class="pill"><i></i>차주 베타 테스터 · 수도권 선착순 50명</span>
@@ -19,16 +19,17 @@
 </div></div>
 <div class="wrap">
  <!-- 이제부터는 앱으로 받기(사장님 12/9 "가능하면 무조건 앱으로", 시안 20261209_차주베타_앱으로_v02).
-      안드로이드 = 앱 설치 버튼 하나(공개 테스트, 구글 그룹 필요 없음) / 아이폰·PC = 아이폰 앱 공개 전까지 웹 가입. -->
+      안드로이드 = Play 스토어 / 아이폰 = App Store(12/10 출시, 사장님 "홈페이지,차주,화주 다 올려야지") / PC = 웹 가입. -->
  <div class="and-only">
   <h2>앱으로 바로 받기</h2>
-  <a class="btn p big" data-click="beta_driver_play" href="https://play.google.com/store/apps/details?id=kr.ghdirect.driver">📱 앱 설치하기 (Play 스토어) →</a>
-  <p class="hint">Play 스토어에서 <b>[테스터 되기]</b> → <b>[설치]</b> → 앱을 열고 휴대폰 번호로 가입하면 끝이에요.</p>
+  <a class="btn p big" id="drv-store" data-click="beta_driver_play" href="https://play.google.com/store/apps/details?id=kr.ghdirect.driver">📱 앱 설치하기 (Play 스토어) →</a>
+  <p class="hint" id="drv-store-hint">Play 스토어에서 <b>[설치]</b> → 앱을 열고 휴대폰 번호로 가입하면 끝이에요.</p>
+  <script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)){var a=document.getElementById("drv-store");a.href="https://apps.apple.com/kr/app/id6839108022";a.setAttribute("data-click","beta_driver_ios");a.textContent="📱 앱 설치하기 (App Store) →";document.getElementById("drv-store-hint").innerHTML="App Store에서 <b>[받기]</b> → 앱을 열고 휴대폰 번호로 가입하면 끝이에요.";}</script>
  </div>
  <div class="other-only">
   <h2>휴대폰 번호로 바로 가입</h2>
   <a class="btn p big" data-click="beta_driver_join" href="https://app.ghdirect.co.kr/join/driver">휴대폰 번호로 바로 가입 →</a>
-  <p class="hint">아이폰 앱은 곧 나와요. 지금은 웹으로 가입하시면, 앱이 나온 뒤 <b>같은 번호로 로그인</b>하면 그대로 이어져요.</p>
+  <p class="hint">휴대폰에서는 앱으로 받으실 수 있어요(<a href="https://play.google.com/store/apps/details?id=kr.ghdirect.driver">Play 스토어</a> · <a href="https://apps.apple.com/kr/app/id6839108022">App Store</a>). 웹으로 가입해도 앱에서 <b>같은 번호로 로그인</b>하면 그대로 이어져요.</p>
  </div>
  <a class="btn g big" data-click="beta_driver_call" href="tel:1661-1971">📞 전화로 가입 도와 드려요 1661-1971</a>
  <div class="box warn"><b>오더 받기는 승인 뒤</b><br>서류가 승인되면 오더를 보고 수락·제안할 수 있어요. 베타 기간 실제 오더는 <b>차고지 서울·경기·인천, 선착순 50명</b>까지예요(그 밖의 차주님은 정식 출시 때 이어서 열어 드려요).</div>

@@ -32,13 +32,13 @@
  <h2>어떻게 시작할까요?</h2>
  <!-- 들어온 기기가 안드로이드면 앱 카드를 위로(아래 스크립트). 판단 못 하면 웹이 위 -->
  <div class="ways" id="ways">
-  <div class="way web" id="way-web"><span class="k">PC · 아이폰 · 바로 쓰기</span><h3>웹으로 바로 가입 (1분)</h3>
+  <div class="way web" id="way-web"><span class="k">PC · 바로 쓰기</span><h3>웹으로 바로 가입 (1분)</h3>
    <p>휴대폰 인증 → 이름·업체명 → 끝. 앱 설치 없이 운임 조회·접수를 다 할 수 있어요.</p>
    <a class="btn p" href="https://app.ghdirect.co.kr/join/shipper">웹으로 가입하기 →</a>
    <div class="mini">같은 번호로 나중에 앱에서도 그대로 이어져요</div></div>
-  <div class="way app" id="way-app"><span class="k">안드로이드 휴대폰</span><h3>앱으로 받기 (1분)</h3>
-   <p>Play 스토어에서 'GH 다이렉트'를 설치하고 휴대폰 번호로 가입하면 끝이에요.</p>
-   <a class="btn g" href="https://play.google.com/store/apps/details?id=kr.ghdirect.shipper">Play 스토어에서 설치 →</a></div>
+  <div class="way app" id="way-app"><span class="k">휴대폰</span><h3>앱으로 받기 (1분)</h3>
+   <p>Play 스토어·App Store에서 'GH 다이렉트'를 설치하고 휴대폰 번호로 가입하면 끝이에요.</p>
+   <a class="btn g" id="shp-store" href="https://play.google.com/store/apps/details?id=kr.ghdirect.shipper">Play 스토어에서 설치 →</a></div>
  </div>
  <h2>가입하고 이것만 해 봐 주세요</h2>
  <div class="todo"><ol>
@@ -53,7 +53,7 @@
   <li><b>실제 화물 접수</b> — 열리면 문자·앱 알림으로 먼저 알려 드려요.</li>
  </ul></div>
  <div class="box warn"><b>꼭 확인해 주세요</b><ul>
-  <li><b>안드로이드 휴대폰</b>에서 가능합니다. 아이폰·PC는 웹(<a href="https://app.ghdirect.co.kr/join/shipper">app.ghdirect.co.kr</a>)으로 접수하실 수 있어요.</li>
+  <li>앱은 <b>안드로이드(<a href="https://play.google.com/store/apps/details?id=kr.ghdirect.shipper">Play 스토어</a>)·아이폰(<a href="https://apps.apple.com/kr/app/id6839107042">App Store</a>)</b> 모두 있어요. PC는 웹(<a href="https://app.ghdirect.co.kr/join/shipper">app.ghdirect.co.kr</a>)으로 접수하실 수 있어요.</li>
  </ul></div>
  <h2>자주 묻는 질문</h2>
  <div class="faq">
@@ -70,8 +70,8 @@
 document.querySelectorAll('a[href^="https://app.ghdirect.co.kr"]').forEach(function(a){var u=new URL(a.href);if(!u.searchParams.get('src')){u.searchParams.set('src',s);a.href=u.toString();}});}catch(e){}})();
 </script>
 <script>
-/* 안드로이드로 들어오면 앱 베타 카드를 위로(시안 v01). 아이폰·PC·알 수 없음은 웹이 위 */
-(function(){try{if(/Android/i.test(navigator.userAgent)){var w=document.getElementById('ways'),a=document.getElementById('way-app');a.querySelector('.k').textContent='안드로이드 휴대폰 · 추천';w.insertBefore(a,w.firstChild);}}catch(e){}})();
+/* 휴대폰(안드로이드·아이폰)으로 들어오면 앱 카드를 위로, 아이폰은 App Store 버튼(12/10 아이폰 앱 출시). PC·알 수 없음은 웹이 위 */
+(function(){try{var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua);if(/Android/i.test(ua)||ios){var w=document.getElementById('ways'),a=document.getElementById('way-app');a.querySelector('.k').textContent=(ios?'아이폰':'안드로이드 휴대폰')+' · 추천';if(ios){var b=document.getElementById('shp-store');b.href='https://apps.apple.com/kr/app/id6839107042';b.textContent='App Store에서 설치 →';}w.insertBefore(a,w.firstChild);}}catch(e){}})();
 </script>
 <script src="/site-track.js" data-page="/site/beta/shipper"></script>
 </body></html>
