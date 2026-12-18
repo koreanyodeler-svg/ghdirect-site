@@ -68,4 +68,43 @@
       apply(aud);
     });
   }
+  // 출처 넘기기(12/18 사장님 "고쳐"): 광고로 들어와 가입·앱 설치로 넘어갈 때 꼬리표가 빠져 '꼬리표 없음'으로 세던 것.
+  // 처음 들어온 꼬리표를 이 사이트에서도 30일 기억 → 앱(app.ghdirect.co.kr) 링크엔 ?src=, Play 스토어 링크엔 referrer(utm_source)를 붙인다.
+  var tag = s;
+  try {
+    var kept = JSON.parse(localStorage.getItem('gh_site_src') || 'null');
+    if (kept && kept.src && Date.now() - kept.at < 30 * 864e5) tag = kept.src;
+    else if (s !== def) localStorage.setItem('gh_site_src', JSON.stringify({ src: s, at: Date.now() }));
+  } catch (e) {}
+  function withSrc(href) {
+    try {
+      var u = new URL(href, location.href);
+      if (u.hostname === 'app.ghdirect.co.kr' && !u.searchParams.get('src')) u.searchParams.set('src', tag);
+      else if (u.hostname === 'play.google.com' && !u.searchParams.get('referrer'))
+        u.searchParams.set('referrer', 'utm_source=' + tag + '&utm_medium=ghdirect_site');
+      else return href;
+      return u.toString();
+    } catch (e) {
+      return href;
+    }
+  }
+  function tagLinks() {
+    var as = document.querySelectorAll('a[href]');
+    for (var i = 0; i < as.length; i++) {
+      var h = as[i].getAttribute('href');
+      var n = withSrc(h);
+      if (n !== h) as[i].setAttribute('href', n);
+    }
+  }
+  tagLinks();
+  document.addEventListener('DOMContentLoaded', tagLinks);
+  // 다른 스크립트가 나중에 주소를 바꿔도(아이폰 스토어 등) 누르는 순간 한 번 더
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (a) {
+      var h = a.getAttribute('href');
+      var n = withSrc(h);
+      if (n !== h) a.setAttribute('href', n);
+    }
+  }, true);
 })();
