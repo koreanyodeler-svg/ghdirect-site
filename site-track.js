@@ -79,7 +79,10 @@
   function withSrc(href) {
     try {
       var u = new URL(href, location.href);
-      if (u.hostname === 'app.ghdirect.co.kr' && !u.searchParams.get('src')) u.searchParams.set('src', tag);
+      var cur = u.searchParams.get('src');
+      // 페이지 안 스크립트가 기본값(site·beta)을 먼저 붙였어도, 기억한 광고 꼬리표가 있으면 그것으로
+      if (u.hostname === 'app.ghdirect.co.kr' && (!cur || ((cur === 'site' || cur === 'beta') && cur !== tag && tag !== def)))
+        u.searchParams.set('src', tag);
       else if (u.hostname === 'play.google.com' && !u.searchParams.get('referrer'))
         u.searchParams.set('referrer', 'utm_source=' + tag + '&utm_medium=ghdirect_site');
       else return href;
