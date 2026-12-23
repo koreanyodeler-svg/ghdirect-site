@@ -34,13 +34,22 @@
 .sbar a{flex:1;text-align:center;font-size:14.5px;font-weight:700;padding:11px 4px;border-radius:10px;text-decoration:none;white-space:nowrap;border:1px solid #cfd6df;color:#1d2939;background:#fff}
 .sbar a.p{background:#00427F;border-color:#00427F;color:#fff}
 body{padding-bottom:72px}
+/* 남은 세 가지(시안 20261223_화주소개_남은3가지_v01, 사장님 12/23 "시안대로 해") */
+.biz{border:1.5px solid #d6dde6;border-radius:14px;padding:12px 14px;margin:0 0 10px;background:#fff}
+.biz b.t{display:block;font-size:15.5px;margin-bottom:4px;color:#00427F}.biz p{margin:0;font-size:14px;color:var(--s);line-height:1.65}
+.biz ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--s);line-height:1.75}
+.bizgo{display:block;text-align:center;font-weight:700;font-size:15.5px;padding:12px;border-radius:12px;border:1.5px solid #e06800;color:#e06800;text-decoration:none;background:#fff}
+.steps{margin:0 0 6px}.steps .s{display:flex;gap:10px;margin-bottom:10px}
+.steps i{flex:none;width:26px;height:26px;border-radius:50%;background:#00427F;color:#fff;font-style:normal;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.steps div{font-size:14.5px;line-height:1.6}.steps small{display:block;color:var(--m);font-size:13px}
+.call{background:#fff7ef;border:1px solid #f4c9a1;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="/"><img src="/gh-direct-mark.png" alt=""><img class="wm" src="/gh-direct-wordmark.png" alt="GH 다이렉트"></a><a class="home" href="/">서비스 소개</a></div></header>
 <div class="hero"><div class="wrap">
  <span class="pill"><i></i>지금 오더 접수 중 · 전국 용달·화물</span>
- <div class="kick">전국 용달·화물 운송</div>
- <h1>화물 운임, 이제<br><em>화주님이 직접</em> 정하세요</h1>
- <p class="lead">다마스·1톤 용달부터 화물차까지, 원하는 운임으로 오더를 올리면 근처 차주에게 바로 알림이 갑니다.</p>
+ <div class="kick" id="kw-kick">전국 용달·화물 운송</div>
+ <h1 id="kw-h1">화물 운임, 이제<br><em>화주님이 직접</em> 정하세요</h1>
+ <p class="lead" id="kw-lead">다마스·1톤 용달부터 화물차까지, 원하는 운임으로 오더를 올리면 근처 차주에게 바로 알림이 갑니다.</p>
  <div class="cars"><span>다마스</span><span>라보</span><span>1톤</span><span>1.4톤</span><span>2.5톤</span><span>3.5톤</span><span>5톤 이상</span></div>
  <div class="facts"><div><b>직접</b><span>운임 결정</span></div><div><b>1분</b><span>가입</span></div><div><b>전국</b><span>어디서나 접수</span></div></div>
 </div></div>
@@ -77,9 +86,26 @@ body{padding-bottom:72px}
   <li><b>운임은 차주에게 직접</b> — 정한 운임을 차주에게 바로 지급합니다.</li>
   <li><b>안 잡히면 바로 다시</b> — 기다리지 않고 운임을 올려 다시 알릴 수 있습니다.</li>
  </ul></div>
+ <h2 id="biz">사업자·기업 화주님</h2>
+ <p style="margin:-4px 0 10px;color:var(--s);font-size:14.5px">자주 보내는 업체를 위한 결제 방법입니다.</p>
+ <div class="biz"><b class="t">세금계산서</b><p>사업자 확인(세금계산서 이용 승인)을 받으면 운송마다 세금계산서를 받을 수 있습니다.</p></div>
+ <div class="biz"><b class="t">후불 결제</b><p>한 달 운송을 모아 다음 달 5일에 한 번에 결제합니다. 현장에서 차주에게 운임을 주지 않아도 됩니다.</p>
+  <ul><li>세금계산서 이용 승인 · 계속사업자·일반과세자</li><li>사업 시작 1년 이상 · 법인·개인사업자 모두</li><li>처음 한도 200만 원</li></ul></div>
+ <!-- 후불 조건·한도·결제일은 운영설정(postpay_min_biz_years·postpay_start_limit_won·postpay_pay_day) 값을 옮겨 적은 것 — 운영설정을 바꾸면 여기도 고친다 -->
+ <a class="bizgo" href="https://app.ghdirect.co.kr/join/shipper">웹으로 가입하고 신청하기</a>
+ <p class="mini" style="text-align:center;font-size:12.5px;color:var(--m);margin:6px 0 4px">문의 1661-1971 · 신청은 가입 뒤 '내 정보 → 후불 결제'</p>
  <div class="box warn"><b>꼭 확인해 주세요</b><ul>
   <li>앱은 <b>안드로이드(<a href="https://play.google.com/store/apps/details?id=kr.ghdirect.shipper">Play 스토어</a>)·아이폰(<a href="https://apps.apple.com/kr/app/id6839107042">App Store</a>)</b> 모두 있습니다. PC는 웹(<a href="https://app.ghdirect.co.kr/join/shipper">app.ghdirect.co.kr</a>)으로 접수하실 수 있습니다.</li>
  </ul></div>
+ <h2>차주가 안 잡히면 어떻게 되나요?</h2>
+ <p style="margin:-4px 0 12px;color:var(--s);font-size:14.5px">근처에 맞는 차주가 없으면 바로 안 잡힐 수 있습니다. 그럴 땐 이렇게 됩니다.</p>
+ <div class="steps">
+  <div class="s"><i>1</i><div>상차 90분 전까지 안 잡히면 알림을 드립니다<small>앱·웹 알림으로 알려 드립니다</small></div></div>
+  <div class="s"><i>2</i><div>운임 올리기 · 다시 올리기<small>올린 오더는 차주 목록 맨 위에 다시 보입니다</small></div></div>
+  <div class="s"><i>3</i><div>상차 전에는 취소비 없이 취소<small>배차 뒤라도 상차 전이면 취소비를 받지 않습니다</small></div></div>
+ </div>
+ <!-- '90분'은 운영설정 pickup_soon_notice_minutes 값 -->
+ <div class="call">급한 화물이거나 처음이라 어려우시면 <a href="tel:16611971"><b>1661-1971</b></a>로 전화 주세요.</div>
  <h2>자주 묻는 질문</h2>
  <div class="faq">
   <div class="q"><b>어떤 차를 부를 수 있나요?</b><span>다마스·라보·1톤 용달부터 2.5톤·5톤 이상 화물차까지 접수하실 수 있습니다. 근처에 맞는 차주가 있으면 바로 알림이 갑니다.</span></div>
@@ -97,6 +123,16 @@ document.querySelectorAll('a[href^="https://app.ghdirect.co.kr"]').forEach(funct
 <script>
 /* 휴대폰(안드로이드·아이폰)으로 들어오면 앱 카드를 위로, 아이폰은 App Store 버튼(12/10 아이폰 앱 출시). PC·알 수 없음은 웹이 위 */
 (function(){try{var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua);if(/Android/i.test(ua)||ios){var w=document.getElementById('ways'),a=document.getElementById('way-app');a.querySelector('.k').textContent=(ios?'아이폰':'안드로이드 휴대폰')+' · 추천';if(ios){var b=document.getElementById('shp-store');b.href='https://apps.apple.com/kr/app/id6839107042';b.textContent='App Store에서 설치 →';}w.insertBefore(a,w.firstChild);}}catch(e){}})();
+</script>
+<script>
+/* 검색어별 첫 문구(시안 20261223_화주소개_남은3가지_v01): 네이버 광고 자동 추적 n_keyword·n_query, 또는 kw. 정해 둔 목록에 있을 때만 바꾼다(검색어를 그대로 찍지 않음) */
+(function(){try{var q=new URLSearchParams(location.search),k=(q.get('n_keyword')||q.get('n_query')||q.get('kw')||'').replace(/\s+/g,'').toLowerCase();if(!k)return;
+var M=[
+ [['용달','용달화물','1톤용달','용달차','용달운송'],'1톤 용달','용달 운임,<br><em>화주님이 직접</em> 정하세요',null],
+ [['1톤화물','1톤화물차','1톤트럭','1톤운송'],'1톤 화물 운송','1톤 화물 운임,<br><em>화주님이 직접</em> 정하세요',null],
+ [['화물운송','화물차','화물','5톤화물','11톤화물','5톤','11톤','화물차운송'],'전국 화물 운송','화물 운임, 이제<br><em>화주님이 직접</em> 정하세요',null],
+ [['정기화물','화물운송업체','기업물류','정기운송','화물운송회사'],'정기·기업 화물','매달 나가는 화물,<br><em>세금계산서·후불</em>로','운임은 화주님이 정하고, 운송은 월 1회 세금계산서로 정리합니다.']];
+for(var i=0;i<M.length;i++){if(M[i][0].indexOf(k)>=0){document.getElementById('kw-kick').textContent=M[i][1];document.getElementById('kw-h1').innerHTML=M[i][2];if(M[i][3])document.getElementById('kw-lead').textContent=M[i][3];break;}}}catch(e){}})();
 </script>
 <div class="sbar"><a href="tel:16611971">📞 전화 상담</a><a href="#fare">🚚 운임 조회</a><a class="p" href="https://app.ghdirect.co.kr/join/shipper">바로 접수</a></div>
 <script>
