@@ -22,6 +22,18 @@
 /* 용달 문구(시안 20261223_화주소개_용달문구_v01, 사장님 12/23 "해") */
 .kick{font-size:14px;font-weight:700;color:#00427F;margin:10px 0 -4px}
 .cars{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}.cars span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:#eef4fb;color:#00427F;border:1px solid #cfe0f2;white-space:nowrap}
+/* 가입 전 운임 조회(시안 20261223_화주소개_가입전운임조회_v01, 사장님 12/23 "보여 줘도 돼"·"3번까지만") */
+.fq{border:2px solid #00427F;border-radius:16px;padding:16px 18px;background:#fff;margin:0 0 18px}
+.fq h3{margin:0 0 10px;font-size:18px}.fq label{display:block;font-size:13px;font-weight:700;color:var(--s);margin:8px 0 4px}
+.fq input{width:100%;box-sizing:border-box;font-size:16px;padding:11px 12px;border:1px solid #cfd6df;border-radius:10px}
+.fq .tons{display:flex;flex-wrap:wrap;gap:6px}.fq .tons button{font-size:14px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid #cfe0f2;background:#eef4fb;color:#00427F;cursor:pointer;white-space:nowrap}
+.fq .tons button.on{background:#00427F;color:#fff;border-color:#00427F}
+.fq .go{display:block;width:100%;margin-top:12px;font-size:17px;font-weight:800;padding:13px;border:0;border-radius:12px;background:#00427F;color:#fff;cursor:pointer}
+.fq .go:disabled{opacity:.4;cursor:default}.fq .sm{font-size:12.5px;color:var(--m);margin:8px 0 0}
+.sbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dde3ea;z-index:20}
+.sbar a{flex:1;text-align:center;font-size:14.5px;font-weight:700;padding:11px 4px;border-radius:10px;text-decoration:none;white-space:nowrap;border:1px solid #cfd6df;color:#1d2939;background:#fff}
+.sbar a.p{background:#00427F;border-color:#00427F;color:#fff}
+body{padding-bottom:72px}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="/"><img src="/gh-direct-mark.png" alt=""><img class="wm" src="/gh-direct-wordmark.png" alt="GH 다이렉트"></a><a class="home" href="/">서비스 소개</a></div></header>
 <div class="hero"><div class="wrap">
@@ -33,6 +45,14 @@
  <div class="facts"><div><b>직접</b><span>운임 결정</span></div><div><b>1분</b><span>가입</span></div><div><b>전국</b><span>어디서나 접수</span></div></div>
 </div></div>
 <div class="wrap">
+ <div class="fq" id="fare"><h3>내 화물 운임 알아보기</h3>
+  <label for="fq-from">출발</label><input id="fq-from" placeholder="예) 인천 부평구" maxlength="40">
+  <label for="fq-to">도착</label><input id="fq-to" placeholder="예) 서울 강남구" maxlength="40">
+  <label>차량</label><div class="tons" id="fq-tons"><button type="button" data-c="damas">다마스</button><button type="button" data-c="labo">라보</button><button type="button" data-c="t1">1톤</button><button type="button" data-c="t1_4">1.4톤</button><button type="button" data-c="t2_5">2.5톤</button><button type="button" data-c="t3_5">3.5톤</button><button type="button" data-c="t5">5톤</button></div>
+  <p class="sm">어떤 차를 불러야 할지 모르시면 다음 화면의 '파렛트 개수로 차 고르기'를 눌러 주세요.</p>
+  <button class="go" id="fq-go" type="button" disabled>운임 알아보기</button>
+  <p class="sm">가입 없이 하루 3번까지 볼 수 있습니다. 운임은 부가세 별도입니다.</p>
+ </div>
  <div style="border:1.5px solid #f0b400;background:#fffbe6;border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:14px;line-height:1.65"><b style="display:block;font-size:15px;margin-bottom:2px">📞 처음이라 어려우시면 전화 주세요</b>가입과 접수를 전화로 도와 드립니다. <br>고객센터 <a href="tel:16611971" style="white-space:nowrap"><b>1661-1971</b></a></div>
  <h2>어떻게 시작할까요?</h2>
  <!-- 들어온 기기가 안드로이드면 앱 카드를 위로(아래 스크립트). 판단 못 하면 웹이 위 -->
@@ -77,6 +97,16 @@ document.querySelectorAll('a[href^="https://app.ghdirect.co.kr"]').forEach(funct
 <script>
 /* 휴대폰(안드로이드·아이폰)으로 들어오면 앱 카드를 위로, 아이폰은 App Store 버튼(12/10 아이폰 앱 출시). PC·알 수 없음은 웹이 위 */
 (function(){try{var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua);if(/Android/i.test(ua)||ios){var w=document.getElementById('ways'),a=document.getElementById('way-app');a.querySelector('.k').textContent=(ios?'아이폰':'안드로이드 휴대폰')+' · 추천';if(ios){var b=document.getElementById('shp-store');b.href='https://apps.apple.com/kr/app/id6839107042';b.textContent='App Store에서 설치 →';}w.insertBefore(a,w.firstChild);}}catch(e){}})();
+</script>
+<div class="sbar"><a href="tel:16611971">📞 전화 상담</a><a href="#fare">🚚 운임 조회</a><a class="p" href="https://app.ghdirect.co.kr/join/shipper">바로 접수</a></div>
+<script>
+/* 가입 전 운임 조회: 출발·도착·톤수를 다이렉트 웹 운임 조회 화면으로 넘긴다(주소 고르기·조회·접수는 그 화면에서). 유입 꼬리표 src 같이 */
+(function(){try{var f=document.getElementById('fq-from'),d=document.getElementById('fq-to'),g=document.getElementById('fq-go'),ton='';
+var ok=function(){g.disabled=!(f.value.trim()&&d.value.trim()&&ton);};
+document.querySelectorAll('#fq-tons button').forEach(function(b){b.addEventListener('click',function(){ton=b.getAttribute('data-c');document.querySelectorAll('#fq-tons button').forEach(function(x){x.classList.toggle('on',x===b);});ok();});});
+f.addEventListener('input',ok);d.addEventListener('input',ok);
+g.addEventListener('click',function(){var s=(new URLSearchParams(location.search).get('src')||'').toLowerCase();if(!/^[a-z0-9_]{1,40}$/.test(s))s='beta';
+var u=new URL('https://app.ghdirect.co.kr/shipper/quote');u.searchParams.set('pickup',f.value.trim());u.searchParams.set('dropoff',d.value.trim());u.searchParams.set('tonnage',ton);u.searchParams.set('src',s);location.href=u.toString();});}catch(e){}})();
 </script>
 <script src="/site-track.js" data-page="/site/beta/shipper"></script>
 </body></html>
