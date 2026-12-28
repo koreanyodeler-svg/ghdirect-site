@@ -21,12 +21,18 @@
 
   function rpc(fn, args, keep) {
     if (!on) return Promise.resolve(null);
-    return fetch(SB + '/rest/v1/rpc/' + fn, {
-      method: 'POST',
-      keepalive: !!keep,
-      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify(args),
-    })
+    var req;
+    try {
+      req = fetch(SB + '/rest/v1/rpc/' + fn, {
+        method: 'POST',
+        keepalive: !!keep,
+        headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify(args),
+      });
+    } catch (e) {
+      return Promise.resolve(null);
+    }
+    return req
       .then(function (r) {
         return r.ok && r.status !== 204 ? r.json() : null;
       })
@@ -49,6 +55,71 @@
     var a = ev.target && ev.target.closest ? ev.target.closest('[data-click]') : null;
     if (a) once('/site/click/' + a.getAttribute('data-click'), true);
   });
+
+  // 네이버 검색광고 키워드별 숫자(12/28 사장님 "개발 시작해", docs/planning/AD_TRACKING_PLAN.md 0번):
+  // 화주 소개 페이지에서만. 방문·전화·가입·운임 조회 누름을 광고그룹·키워드별 '숫자만' 센다.
+  // 방문자 번호·클릭 식별값·실제 검색어는 서버로 보내지 않는다(클릭 식별값은 이 브라우저 안에서 새로고침 거르는 데만 씀).
+  // 무엇이 실패해도 화면·전화·이동은 그대로다.
+  try {
+    (function () {
+      if (page !== '/site/beta/shipper') return;
+      var q = new URLSearchParams(location.search);
+      if (q.has('test')) return;
+      var g = q.get('n_ad_group') || '';
+      var kid = q.get('n_keyword_id') || '';
+      var word = (q.get('n_keyword') || '').slice(0, 100);
+      if (!g && !kid && !word && !q.get('NaPm') && s !== 'naver_sa') return;
+      var ci = '';
+      (q.get('NaPm') || '').split('|').forEach(function (p) {
+        if (p.indexOf('ci=') === 0) ci = p.slice(3, 203);
+      });
+      // 같은 광고 클릭의 새로고침·뒤로 가기는 한 번만. 클릭 식별값이 없으면 같은 키워드는 하루 한 번
+      var visit = ci || day + '|' + g + '|' + kid;
+      var seen = [];
+      try {
+        seen = JSON.parse(localStorage.getItem('gh_adkw') || '[]');
+      } catch (e) {}
+      if (!Array.isArray(seen)) seen = [];
+      var count = function (kind) {
+        var id = visit + '|' + kind;
+        if (seen.indexOf(id) >= 0) return;
+        seen.push(id);
+        seen = seen.slice(-60);
+        try {
+          localStorage.setItem('gh_adkw', JSON.stringify(seen));
+        } catch (e) {}
+        rpc(
+          'track_ad_keyword',
+          {
+            p_kind: kind,
+            p_src: s === def ? '' : s,
+            p_group: g,
+            p_keyword_id: kid,
+            p_keyword: word,
+            p_media: q.get('n_media') || '',
+            p_device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'm' : 'p',
+          },
+          true
+        );
+      };
+      count('visit');
+      document.addEventListener(
+        'click',
+        function (ev) {
+          try {
+            var t = ev.target;
+            if (!t || !t.closest) return;
+            if (t.closest('#fq-go')) return count('quote_click');
+            var a = t.closest('a[href]');
+            if (!a) return;
+            if (a.protocol === 'tel:') count('phone_click');
+            else if (a.hostname === 'app.ghdirect.co.kr' && a.pathname.indexOf('/join/shipper') === 0) count('signup_click');
+          } catch (e) {}
+        },
+        true
+      );
+    })();
+  } catch (e) {}
 
   if (page === '/site' && s !== def) {
     var ck = 'ghaud|' + s;
@@ -76,21 +147,24 @@
     if (kept && kept.src && Date.now() - kept.at < 30 * 864e5) tag = kept.src;
     else if (s !== def) localStorage.setItem('gh_site_src', JSON.stringify({ src: s, at: Date.now() }));
   } catch (e) {}
+  // 12/28: src 는 '이번 방문'의 꼬리표, 기억한 처음 꼬리표는 fsrc 로 따로 넘긴다.
+  // (전에는 처음 꼬리표를 src 에 덮어써서, 광고로 한 번 온 브라우저가 나중에 그냥 들어와도 네이버 광고 방문으로 세졌다)
   function withSrc(href) {
     try {
       var u = new URL(href, location.href);
       var cur = u.searchParams.get('src');
-      // 페이지 안 스크립트가 기본값(site·beta)을 먼저 붙였어도, 기억한 광고 꼬리표가 있으면 그것으로
-      if (u.hostname === 'app.ghdirect.co.kr' && (!cur || ((cur === 'site' || cur === 'beta') && cur !== tag && tag !== def)))
-        u.searchParams.set('src', tag);
-      else if (u.hostname === 'play.google.com' && !u.searchParams.get('referrer'))
-        u.searchParams.set('referrer', 'utm_source=' + tag + '&utm_medium=ghdirect_site');
+      if (u.hostname === 'app.ghdirect.co.kr') {
+        if (!cur) u.searchParams.set('src', s);
+        if (tag !== def && tag !== s) u.searchParams.set('fsrc', tag);
+      } else if (u.hostname === 'play.google.com' && !u.searchParams.get('referrer'))
+        u.searchParams.set('referrer', 'utm_source=' + s + '&utm_medium=ghdirect_site' + (tag !== def && tag !== s ? '&utm_content=first_' + tag : ''));
       else return href;
       return u.toString();
     } catch (e) {
       return href;
     }
   }
+  window.ghWithSrc = withSrc; // 링크가 아닌 버튼(운임 조회)이 쓴다
   function tagLinks() {
     var as = document.querySelectorAll('a[href]');
     for (var i = 0; i < as.length; i++) {

@@ -43,25 +43,28 @@ body{padding-bottom:72px}
 .steps i{flex:none;width:26px;height:26px;border-radius:50%;background:#00427F;color:#fff;font-style:normal;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
 .steps div{font-size:14.5px;line-height:1.6}.steps small{display:block;color:var(--m);font-size:13px}
 .call{background:#fff7ef;border:1px solid #f4c9a1;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6}
+/* 첫 화면(시안 20261228_화주소개_첫화면_운송비궁금_v01 B, 사장님 12/28 "B로 가자 올려"): 조회 칸을 첫 화면으로 */
+.sub1{font-size:20px;font-weight:800;color:#00427F;margin:-4px 0 10px;line-height:1.4;word-break:keep-all}
+.hero h1,.hero .lead{word-break:keep-all}.hero .fq{margin:14px 0 18px}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="/"><img src="/gh-direct-mark.png" alt=""><img class="wm" src="/gh-direct-wordmark.png" alt="GH 다이렉트"></a><a class="home" href="/">서비스 소개</a></div></header>
 <div class="hero"><div class="wrap">
  <span class="pill"><i></i>지금 오더 접수 중 · 전국 용달·화물</span>
  <div class="kick" id="kw-kick">전국 용달·화물 운송</div>
- <h1 id="kw-h1">화물 운임, 이제<br><em>화주님이 직접</em> 정하세요</h1>
- <p class="lead" id="kw-lead">다마스·1톤 용달부터 화물차까지, 원하는 운임으로 오더를 올리면 근처 차주에게 바로 알림이 갑니다.</p>
- <div class="cars"><span>다마스</span><span>라보</span><span>1톤</span><span>1.4톤</span><span>2.5톤</span><span>3.5톤</span><span>5톤 이상</span></div>
+ <h1 id="kw-h1">용달·화물 운송비가<br>궁금하세요?</h1>
+ <div class="sub1">회원가입 없이 바로 확인하세요.</div>
+ <p class="lead" id="kw-lead">출발지와 도착지를 입력하면 추천 운임을 확인할 수 있습니다. 원하는 가격으로 직접 차량을 요청하세요.</p>
+ <div class="fq" id="fare">
+  <label for="fq-from">출발</label><input id="fq-from" placeholder="예) 인천 부평구 청천동" maxlength="40">
+  <label for="fq-to">도착</label><input id="fq-to" placeholder="예) 서울 강남구 역삼동" maxlength="40">
+  <label>차량</label><div class="tons" id="fq-tons"><button type="button" data-c="damas">다마스</button><button type="button" data-c="labo">라보</button><button type="button" data-c="t1">1톤</button><button type="button" data-c="t1_4">1.4톤</button><button type="button" data-c="t2_5">2.5톤</button><button type="button" data-c="t3_5">3.5톤</button><button type="button" data-c="t5">5톤</button></div>
+  <p class="sm">어떤 차를 불러야 할지 모르시면 다음 화면의 '파렛트 개수로 차 고르기'를 눌러 주세요.</p>
+  <button class="go" id="fq-go" type="button" disabled>무료로 운임 확인하기</button>
+  <p class="sm">가입 없이 하루 3번까지 볼 수 있습니다. 운임은 부가세 별도입니다.</p>
+ </div>
  <div class="facts"><div><b>직접</b><span>운임 결정</span></div><div><b>1분</b><span>가입</span></div><div><b>전국</b><span>어디서나 접수</span></div></div>
 </div></div>
 <div class="wrap">
- <div class="fq" id="fare"><h3>내 화물 운임 알아보기</h3>
-  <label for="fq-from">출발</label><input id="fq-from" placeholder="예) 인천 부평구" maxlength="40">
-  <label for="fq-to">도착</label><input id="fq-to" placeholder="예) 서울 강남구" maxlength="40">
-  <label>차량</label><div class="tons" id="fq-tons"><button type="button" data-c="damas">다마스</button><button type="button" data-c="labo">라보</button><button type="button" data-c="t1">1톤</button><button type="button" data-c="t1_4">1.4톤</button><button type="button" data-c="t2_5">2.5톤</button><button type="button" data-c="t3_5">3.5톤</button><button type="button" data-c="t5">5톤</button></div>
-  <p class="sm">어떤 차를 불러야 할지 모르시면 다음 화면의 '파렛트 개수로 차 고르기'를 눌러 주세요.</p>
-  <button class="go" id="fq-go" type="button" disabled>운임 알아보기</button>
-  <p class="sm">가입 없이 하루 3번까지 볼 수 있습니다. 운임은 부가세 별도입니다.</p>
- </div>
  <div style="border:1.5px solid #f0b400;background:#fffbe6;border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:14px;line-height:1.65"><b style="display:block;font-size:15px;margin-bottom:2px">📞 처음이라 어려우시면 전화 주세요</b>가입과 접수를 전화로 도와 드립니다. <br>고객센터 <a href="tel:16611971" style="white-space:nowrap"><b>1661-1971</b></a></div>
  <h2>어떻게 시작할까요?</h2>
  <!-- 들어온 기기가 안드로이드면 앱 카드를 위로(아래 스크립트). 판단 못 하면 웹이 위 -->
@@ -128,10 +131,10 @@ document.querySelectorAll('a[href^="https://app.ghdirect.co.kr"]').forEach(funct
 /* 검색어별 첫 문구(시안 20261223_화주소개_남은3가지_v01): 네이버 광고 자동 추적 n_keyword·n_query, 또는 kw. 정해 둔 목록에 있을 때만 바꾼다(검색어를 그대로 찍지 않음) */
 (function(){try{var q=new URLSearchParams(location.search),k=(q.get('n_keyword')||q.get('n_query')||q.get('kw')||'').replace(/\s+/g,'').toLowerCase();if(!k)return;
 var M=[
- [['용달','용달화물','1톤용달','용달차','용달운송'],'1톤 용달','용달 운임,<br><em>화주님이 직접</em> 정하세요',null],
- [['1톤화물','1톤화물차','1톤트럭','1톤운송'],'1톤 화물 운송','1톤 화물 운임,<br><em>화주님이 직접</em> 정하세요',null],
- [['화물운송','화물차','화물','5톤화물','11톤화물','5톤','11톤','화물차운송'],'전국 화물 운송','화물 운임, 이제<br><em>화주님이 직접</em> 정하세요',null],
- [['정기화물','화물운송업체','기업물류','정기운송','화물운송회사'],'정기·기업 화물','매달 나가는 화물,<br><em>세금계산서·후불</em>로','운임은 화주님이 정하고, 운송은 월 1회 세금계산서로 정리합니다.']];
+ [['용달','용달화물','1톤용달','용달차','용달운송'],'1톤 용달','1톤 용달 운송비가<br>궁금하세요?',null],
+ [['1톤화물','1톤화물차','1톤트럭','1톤운송'],'1톤 화물 운송','1톤 화물 운송비가<br>궁금하세요?',null],
+ [['화물운송','화물차','화물','5톤화물','11톤화물','5톤','11톤','화물차운송'],'전국 화물 운송','화물 운송비가<br>궁금하세요?',null],
+ [['정기화물','화물운송업체','기업물류','정기운송','화물운송회사'],'정기·기업 화물','정기 화물 운송비가<br>궁금하세요?','출발지와 도착지를 입력하면 추천 운임을 확인할 수 있습니다. 운송은 월 1회 세금계산서로 정리합니다.']];
 for(var i=0;i<M.length;i++){if(M[i][0].indexOf(k)>=0){document.getElementById('kw-kick').textContent=M[i][1];document.getElementById('kw-h1').innerHTML=M[i][2];if(M[i][3])document.getElementById('kw-lead').textContent=M[i][3];break;}}}catch(e){}})();
 </script>
 <div class="sbar"><a href="tel:16611971">📞 전화 상담</a><a href="#fare">🚚 운임 조회</a><a class="p" href="https://app.ghdirect.co.kr/join/shipper">바로 접수</a></div>
@@ -142,7 +145,7 @@ var ok=function(){g.disabled=!(f.value.trim()&&d.value.trim()&&ton);};
 document.querySelectorAll('#fq-tons button').forEach(function(b){b.addEventListener('click',function(){ton=b.getAttribute('data-c');document.querySelectorAll('#fq-tons button').forEach(function(x){x.classList.toggle('on',x===b);});ok();});});
 f.addEventListener('input',ok);d.addEventListener('input',ok);
 g.addEventListener('click',function(){var s=(new URLSearchParams(location.search).get('src')||'').toLowerCase();if(!/^[a-z0-9_]{1,40}$/.test(s))s='beta';
-var u=new URL('https://app.ghdirect.co.kr/shipper/quote');u.searchParams.set('pickup',f.value.trim());u.searchParams.set('dropoff',d.value.trim());u.searchParams.set('tonnage',ton);u.searchParams.set('src',s);location.href=u.toString();});}catch(e){}})();
+var u=new URL('https://app.ghdirect.co.kr/shipper/quote');u.searchParams.set('pickup',f.value.trim());u.searchParams.set('dropoff',d.value.trim());u.searchParams.set('tonnage',ton);u.searchParams.set('src',s);var h=u.toString();try{if(window.ghWithSrc)h=window.ghWithSrc(h);}catch(e){}location.href=h;});}catch(e){}})();
 </script>
 <script src="/site-track.js" data-page="/site/beta/shipper"></script>
 </body></html>
