@@ -147,5 +147,5 @@ f.addEventListener('input',ok);d.addEventListener('input',ok);
 g.addEventListener('click',function(){var s=(new URLSearchParams(location.search).get('src')||'').toLowerCase();if(!/^[a-z0-9_]{1,40}$/.test(s))s='beta';
 var u=new URL('https://app.ghdirect.co.kr/shipper/quote');u.searchParams.set('pickup',f.value.trim());u.searchParams.set('dropoff',d.value.trim());u.searchParams.set('tonnage',ton);u.searchParams.set('src',s);var h=u.toString();try{if(window.ghWithSrc)h=window.ghWithSrc(h);}catch(e){}location.href=h;});}catch(e){}})();
 </script>
-<script src="/site-track.js" data-page="/site/beta/shipper"></script>
+<script src="/site-track.js" data-page="/site/beta/shipper" data-default="beta"></script>
 </body></html>
