@@ -121,6 +121,86 @@
     })();
   } catch (e) {}
 
+  // 광고 방문 기록(처리방침 2027-01-05 시행, AD_TRACKING_PLAN 1단계): 광고로 온 방문만, 서버가 '기록 중'이라고 답할 때만
+  // 임의의 방문 번호를 만들어 이 브라우저에 둔다. 그 전에는 번호를 만들지도 광고 값을 보내지도 않는다.
+  var adV = '';
+  try {
+    (function () {
+      if (page !== '/site/beta/shipper') return;
+      var q = new URLSearchParams(location.search);
+      if (q.has('test')) return;
+      var isAd = !!(q.get('n_ad_group') || q.get('n_keyword_id') || q.get('NaPm')) || s !== def;
+      var src = s !== def ? s : 'naver_sa';
+      var KEEP = 90 * 864e5;
+      var old = '';
+      try {
+        var st = JSON.parse(localStorage.getItem('gh_ad_v') || 'null');
+        if (st && /^[0-9a-f-]{36}$/.test(st.v) && Date.now() - st.at < KEEP) old = st.v;
+      } catch (e) {}
+      if (!isAd && !old) return;
+      if (!window.crypto || !crypto.randomUUID) return;
+      var ready = false;
+      var wait = [];
+      var send = function (kind) {
+        if (ready) rpc('ad_event', { p_visitor: adV, p_kind: kind }, true);
+        else wait.push(kind);
+      };
+      rpc('ad_tracking_on', { p_src: isAd ? src : '' }).then(function (on2) {
+        if (on2 !== true) return;
+        var id = old || crypto.randomUUID();
+        try {
+          localStorage.setItem('gh_ad_v', JSON.stringify({ v: id, at: Date.now() }));
+        } catch (e) {
+          return; // 저장이 막힌 브라우저는 기록하지 않는다
+        }
+        var go = function () {
+          adV = id;
+          ready = true;
+          wait.splice(0).forEach(send);
+          tagLinks();
+        };
+        if (!isAd) {
+          go();
+          return send('revisit');
+        }
+        var ci = '';
+        (q.get('NaPm') || '').split('|').forEach(function (p) {
+          if (p.indexOf('ci=') === 0) ci = p.slice(3, 203);
+        });
+        rpc('ad_visit', {
+          p_visitor: id,
+          p: {
+            src: src,
+            click: ci || day + '|' + src + '|' + (q.get('n_ad_group') || '') + '|' + (q.get('n_keyword_id') || ''),
+            group: q.get('n_ad_group') || '',
+            keywordId: q.get('n_keyword_id') || '',
+            keyword: q.get('n_keyword') || '',
+            query: q.get('n_query') || '',
+            ad: q.get('n_ad') || '',
+            rank: q.get('n_rank') || '',
+            media: q.get('n_media') || '',
+            campaignType: q.get('n_campaign_type') || '',
+            device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'm' : 'p',
+            path: '/beta/shipper',
+          },
+        }, true).then(function (ok) {
+          if (ok === true) go();
+        });
+      });
+      document.addEventListener('click', function (ev) {
+        try {
+          var t = ev.target;
+          if (!t || !t.closest) return;
+          if (t.closest('#fq-go')) return send('quote_click');
+          var a = t.closest('a[href]');
+          if (!a) return;
+          if (a.protocol === 'tel:') send('phone_click');
+          else if (a.hostname === 'app.ghdirect.co.kr' && a.pathname.indexOf('/join/shipper') === 0) send('signup_click');
+        } catch (e) {}
+      }, true);
+    })();
+  } catch (e) {}
+
   if (page === '/site' && s !== def) {
     var ck = 'ghaud|' + s;
     var apply = function (aud) {
@@ -156,6 +236,8 @@
       if (u.hostname === 'app.ghdirect.co.kr') {
         if (!cur) u.searchParams.set('src', s);
         if (tag !== def && tag !== s) u.searchParams.set('fsrc', tag);
+        // 방문 번호는 누른 시각과 함께 넘긴다(다이렉트 웹은 30분 안에 연 것만 받는다 — 주소를 남에게 보내도 섞이지 않게)
+        if (adV) u.searchParams.set('av', adV + '.' + Date.now().toString(36));
       } else if (u.hostname === 'play.google.com' && !u.searchParams.get('referrer'))
         u.searchParams.set('referrer', 'utm_source=' + s + '&utm_medium=ghdirect_site' + (tag !== def && tag !== s ? '&utm_content=first_' + tag : ''));
       else return href;
