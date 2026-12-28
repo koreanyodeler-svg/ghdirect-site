@@ -56,6 +56,23 @@
     if (a) once('/site/click/' + a.getAttribute('data-click'), true);
   });
 
+  // 광고가 주소에 붙여 준 값(12/28 구글 추가). 네이버는 n_*, 구글은 최종 URL 접미사 g_*(꼬리표가 google_sa 일 때만).
+  // 안 온 값은 빈칸 = 미확인. 값 자리표가 그대로 온 것({keyword} 등)도 버린다
+  function adParams(q) {
+    var v = function (k) {
+      var x = q.get(k) || '';
+      return /[{}]/.test(x) ? '' : x;
+    };
+    var ci = '';
+    v('NaPm').split('|').forEach(function (p) {
+      if (p.indexOf('ci=') === 0) ci = p.slice(3, 203);
+    });
+    if (s !== 'google_sa')
+      return { click: ci, group: v('n_ad_group'), keywordId: v('n_keyword_id'), keyword: v('n_keyword'), query: v('n_query'), ad: v('n_ad'), rank: v('n_rank'), media: v('n_media'), campaignType: v('n_campaign_type'), campaign: '', match: '', clickId: '' };
+    var kwd = v('g_target').match(/kwd-\d+/); // {targetid} 는 'aud-1:kwd-2' 처럼 묶여 올 수 있다
+    return { click: v('gclid'), group: v('g_group'), keywordId: kwd ? kwd[0] : '', keyword: v('g_keyword'), query: '', ad: v('g_ad'), rank: '', media: '', campaignType: '', campaign: v('g_campaign'), match: v('g_match'), clickId: v('gclid') };
+  }
+
   // 네이버 검색광고 키워드별 숫자(12/28 사장님 "개발 시작해", docs/planning/AD_TRACKING_PLAN.md 0번):
   // 화주 소개 페이지에서만. 방문·전화·가입·운임 조회 누름을 광고그룹·키워드별 '숫자만' 센다.
   // 방문자 번호·클릭 식별값·실제 검색어는 서버로 보내지 않는다(클릭 식별값은 이 브라우저 안에서 새로고침 거르는 데만 씀).
@@ -65,14 +82,12 @@
       if (page !== '/site/beta/shipper') return;
       var q = new URLSearchParams(location.search);
       if (q.has('test')) return;
-      var g = q.get('n_ad_group') || '';
-      var kid = q.get('n_keyword_id') || '';
-      var word = (q.get('n_keyword') || '').slice(0, 100);
-      if (!g && !kid && !word && !q.get('NaPm') && s !== 'naver_sa') return;
-      var ci = '';
-      (q.get('NaPm') || '').split('|').forEach(function (p) {
-        if (p.indexOf('ci=') === 0) ci = p.slice(3, 203);
-      });
+      var ap = adParams(q);
+      var g = ap.group;
+      var kid = ap.keywordId;
+      var word = ap.keyword.slice(0, 100);
+      if (!g && !kid && !word && !q.get('NaPm') && s !== 'naver_sa' && s !== 'google_sa') return;
+      var ci = ap.click;
       // 같은 광고 클릭의 새로고침·뒤로 가기는 한 번만. 클릭 식별값이 없으면 같은 키워드는 하루 한 번
       var visit = ci || day + '|' + g + '|' + kid;
       var seen = [];
@@ -96,7 +111,7 @@
             p_group: g,
             p_keyword_id: kid,
             p_keyword: word,
-            p_media: q.get('n_media') || '',
+            p_media: ap.media,
             p_device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'm' : 'p',
           },
           true
@@ -163,23 +178,23 @@
           go();
           return send('revisit');
         }
-        var ci = '';
-        (q.get('NaPm') || '').split('|').forEach(function (p) {
-          if (p.indexOf('ci=') === 0) ci = p.slice(3, 203);
-        });
+        var ap = adParams(q);
         rpc('ad_visit', {
           p_visitor: id,
           p: {
             src: src,
-            click: ci || day + '|' + src + '|' + (q.get('n_ad_group') || '') + '|' + (q.get('n_keyword_id') || ''),
-            group: q.get('n_ad_group') || '',
-            keywordId: q.get('n_keyword_id') || '',
-            keyword: q.get('n_keyword') || '',
-            query: q.get('n_query') || '',
-            ad: q.get('n_ad') || '',
-            rank: q.get('n_rank') || '',
-            media: q.get('n_media') || '',
-            campaignType: q.get('n_campaign_type') || '',
+            click: ap.click || day + '|' + src + '|' + ap.group + '|' + ap.keywordId,
+            group: ap.group,
+            keywordId: ap.keywordId,
+            keyword: ap.keyword,
+            query: ap.query,
+            ad: ap.ad,
+            rank: ap.rank,
+            media: ap.media,
+            campaignType: ap.campaignType,
+            campaign: ap.campaign,
+            match: ap.match,
+            clickId: ap.clickId,
             device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'm' : 'p',
             path: '/beta/shipper',
           },
