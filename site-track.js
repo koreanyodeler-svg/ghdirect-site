@@ -216,6 +216,52 @@
     })();
   } catch (e) {}
 
+  // 네이버 전환추적(12/29): 네이버 광고 클릭값(NaPm)이 붙어 온 방문만, 서버가 공통키를 줄 때만 도구를 부른다.
+  // 가입·접수·운임 조회 완료는 다이렉트 웹(src/lib/naver-conv.ts)이 보낸다. 실패해도 화면·전화·이동은 그대로.
+  var nvOn = false;
+  try {
+    (function () {
+      if (page !== '/site/beta/shipper') return;
+      var q = new URLSearchParams(location.search);
+      if (q.has('test') || !/(^|\|)tr=/.test(q.get('NaPm') || '')) return;
+      rpc('naver_conv_config', {}).then(function (cfg) {
+        if (!cfg || !cfg.key) return;
+        nvOn = true;
+        tagLinks();
+        var tries = 0;
+        var load = function () {
+          tries++;
+          var j = document.createElement('script');
+          j.async = true;
+          j.src = 'https://wcs.naver.net/wcslog.js';
+          j.onload = function () {
+            try {
+              window.wcs_add = window.wcs_add || {};
+              window.wcs_add.wa = cfg.key;
+              window.wcs.inflow('ghdirect.co.kr'); // app.ghdirect.co.kr 와 광고 쿠키를 같이 쓴다
+              window.wcs_do();
+            } catch (e) {}
+          };
+          j.onerror = function () {
+            if (tries < 3) setTimeout(load, 1500 * tries);
+          };
+          document.head.appendChild(j);
+        };
+        load();
+        if (!cfg.extra) return;
+        var called = false;
+        document.addEventListener('click', function (ev) {
+          try {
+            var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
+            if (!a || called || !window.wcs || !window.wcs.trans) return;
+            called = true; // 한 번 연 화면에서 한 번만
+            window.wcs.trans({ type: 'custom002' });
+          } catch (e) {}
+        }, true);
+      });
+    })();
+  } catch (e) {}
+
   if (page === '/site' && s !== def) {
     var ck = 'ghaud|' + s;
     var apply = function (aud) {
@@ -252,6 +298,7 @@
         if (!cur) u.searchParams.set('src', s);
         if (tag !== def && tag !== s) u.searchParams.set('fsrc', tag);
         // 방문 번호는 누른 시각과 함께 넘긴다(다이렉트 웹은 30분 안에 연 것만 받는다 — 주소를 남에게 보내도 섞이지 않게)
+        if (nvOn) u.searchParams.set('nv', Date.now().toString(36));
         if (adV) u.searchParams.set('av', adV + '.' + Date.now().toString(36));
       } else if (u.hostname === 'play.google.com' && !u.searchParams.get('referrer'))
         u.searchParams.set('referrer', 'utm_source=' + s + '&utm_medium=ghdirect_site' + (tag !== def && tag !== s ? '&utm_content=first_' + tag : ''));
