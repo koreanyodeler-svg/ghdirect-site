@@ -16,6 +16,43 @@
     s = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
   } catch (e) {}
   if (!/^[a-z0-9_]{1,40}$/.test(s)) s = def;
+
+  // AI·검색 유입(시안 20261230): 광고 꼬리표나 광고 값이 없을 때만 utm_source·이전 사이트 이름으로 나눈다.
+  // 광고 판정에 쓰는 s 는 바꾸지 않는다. 이전 사이트 주소 전체는 저장하지도 보내지도 않고 아래 이름만 센다.
+  var OWN = ['', 'site', 'beta', 'guide', def];
+  var isOwn = function (x) {
+    return OWN.indexOf(x) >= 0;
+  };
+  var via = '';
+  try {
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (q.has('test') || !isOwn(s)) return;
+      if (['NaPm', 'n_ad_group', 'n_keyword_id', 'n_ad', 'n_media', 'gclid', 'gbraid', 'wbraid', 'fbclid'].some(function (k) { return q.has(k); })) return;
+      var LIST = [
+        [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, 'ai_chatgpt'],
+        [/^gemini\.google\.com$/, 'ai_gemini'],
+        [/(^|\.)perplexity\.ai$/, 'ai_perplexity'],
+        [/^copilot\.microsoft\.com$/, 'ai_copilot'],
+        [/^claude\.ai$/, 'ai_claude'],
+        [/^(m\.)?search\.naver\.com$/, 'organic_naver'],
+        [/^(www\.)?google\.(com|co\.kr)$/, 'organic_google'],
+        [/^(www\.)?bing\.com$|^(m\.)?search\.daum\.net$/, 'organic_etc'],
+      ];
+      var find = function (h) {
+        for (var i = 0; i < LIST.length; i++) if (LIST[i][0].test(h)) return LIST[i][1];
+        return '';
+      };
+      var host = '';
+      try {
+        host = document.referrer ? new URL(document.referrer).hostname : '';
+      } catch (e) {}
+      via = find((q.get('utm_source') || '').toLowerCase()) || find(host);
+      if (via) sessionStorage.setItem('gh_via', via);
+      else if (host && host === location.hostname) via = sessionStorage.getItem('gh_via') || ''; // 같은 탭에서 다음 쪽으로 넘어간 경우
+    })();
+  } catch (e) {}
+  var cnt = via || s; // 방문 수를 셀 이름
   var d = new Date();
   var day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 
@@ -41,12 +78,12 @@
       });
   }
   function once(path, keep) {
-    var k = 'ghv|' + s + '|' + path + '|' + day;
+    var k = 'ghv|' + cnt + '|' + path + '|' + day;
     try {
       if (localStorage.getItem(k)) return;
       localStorage.setItem(k, '1');
     } catch (e) {}
-    rpc('track_visit', { p_src: s, p_path: path }, keep);
+    rpc('track_visit', { p_src: cnt, p_path: path }, keep);
   }
 
   once(page);
@@ -295,13 +332,14 @@
       var u = new URL(href, location.href);
       var cur = u.searchParams.get('src');
       if (u.hostname === 'app.ghdirect.co.kr') {
-        if (!cur) u.searchParams.set('src', s);
+        if (via && isOwn(cur || '')) u.searchParams.set('src', via);
+        else if (!cur) u.searchParams.set('src', s);
         if (tag !== def && tag !== s) u.searchParams.set('fsrc', tag);
         // 방문 번호는 누른 시각과 함께 넘긴다(다이렉트 웹은 30분 안에 연 것만 받는다 — 주소를 남에게 보내도 섞이지 않게)
         if (nvOn) u.searchParams.set('nv', Date.now().toString(36));
         if (adV) u.searchParams.set('av', adV + '.' + Date.now().toString(36));
       } else if (u.hostname === 'play.google.com' && !u.searchParams.get('referrer'))
-        u.searchParams.set('referrer', 'utm_source=' + s + '&utm_medium=ghdirect_site' + (tag !== def && tag !== s ? '&utm_content=first_' + tag : ''));
+        u.searchParams.set('referrer', 'utm_source=' + cnt + '&utm_medium=ghdirect_site' + (tag !== def && tag !== s ? '&utm_content=first_' + tag : ''));
       else return href;
       return u.toString();
     } catch (e) {
